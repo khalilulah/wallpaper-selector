@@ -1,6 +1,7 @@
 import styles from "@/assets/styles/categoryStyle";
 import { hp, theme, wp } from "@/theme";
 import { Category } from "@/types/type";
+import { router } from "expo-router";
 import React, { useState } from "react";
 import {
   Dimensions,
@@ -50,7 +51,10 @@ const CategoryList = ({
   }, []);
 
   const renderItem = ({ item }: { item: Category }) => (
-    <View style={{ flex: 1 / numColumns }}>
+    <TouchableOpacity
+      style={{ flex: 1 / numColumns }}
+      onPress={() => router.push("/wallpaperDetails")}
+    >
       <ImageBackground
         style={[styles.card, { width: "100%" }]}
         source={item.image}
@@ -69,7 +73,7 @@ const CategoryList = ({
           {item.numberOfItems} Wallpapers
         </GradientBorderText>
       </ImageBackground>
-    </View>
+    </TouchableOpacity>
   );
 
   return (

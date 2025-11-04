@@ -1,22 +1,27 @@
 import { Dimensions, PixelRatio } from "react-native";
 
-const { width, height } = Dimensions.get("window");
+// Always get current dimensions dynamically
+const getDimensions = () => Dimensions.get("window");
 
 const wp = (percentage: number) => {
+  const { width } = getDimensions();
   return (width * percentage) / 100;
 };
 
 const hp = (percentage: number) => {
+  const { height } = getDimensions();
   return (height * percentage) / 100;
 };
 
 const getBaseWidth = () => {
-  if (width >= 1024) return 1440;
-  if (width >= 768) return 1024;
-  return 375;
+  const { width } = getDimensions();
+  if (width >= 1024) return 1440; // desktop
+  if (width >= 768) return 1024; // tablet
+  return 375; // mobile
 };
 
 const normalize = (size: number) => {
+  const { width } = getDimensions();
   const baseWidth = getBaseWidth();
   const scale = width / baseWidth;
   const newSize = size * scale;
@@ -54,8 +59,10 @@ export const theme = {
     lg: normalize(17.05), // ~20px
     xl: normalize(20.45), // ~24px
     xxl: normalize(27.27), // ~32px
-    xxxl: normalize(51.13), // ~32px
+    sxxl: normalize(40.9), // ~32px
+    xxxl: normalize(51.13), // ~64px
   },
+
   widthSize: {
     xs: normalize(11.93), // ~14px
     sm: normalize(13.64), // ~16px

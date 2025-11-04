@@ -42,7 +42,6 @@ const styles = StyleSheet.create({
   },
   innerContent: {
     paddingHorizontal: 16,
-    paddingVertical: 8,
   },
   blurContent: {
     borderRadius: wp(7),

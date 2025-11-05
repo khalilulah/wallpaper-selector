@@ -3,7 +3,14 @@ import Header from "@/components/Header";
 import ToggleButton from "@/components/ToggleButton";
 import { theme, wp } from "@/theme";
 import React, { useState } from "react";
-import { ScrollView, Text, View, useWindowDimensions } from "react-native";
+import {
+  Image,
+  ScrollView,
+  Text,
+  TouchableOpacity,
+  View,
+  useWindowDimensions,
+} from "react-native";
 import GroupDown from "../assets/icons/GroupDown.svg";
 
 const Settings = () => {
@@ -18,7 +25,6 @@ const Settings = () => {
           gap: wp(8),
           marginHorizontal: width < 768 ? wp(2.75) : wp(5),
           marginVertical: wp(2),
-          flex: 1,
         }}
       >
         <View>
@@ -49,9 +55,20 @@ const Settings = () => {
         </View>
 
         <View
-          style={{ width: "100%", borderWidth: 1, borderColor: "#0000001A" }}
+          style={{
+            width: "100%",
+            borderWidth: 1,
+            borderRadius: wp(1),
+            borderColor: "#0000001A",
+            display: "flex",
+            gap: wp(2),
+            flexDirection: width < 968 ? "column" : "row",
+            alignItems: "center",
+            paddingVertical: 30,
+            justifyContent: "space-around",
+          }}
         >
-          <View>
+          <View style={{ width: width < 968 ? "90%" : "45%" }}>
             <View>
               <Text
                 style={{
@@ -98,6 +115,7 @@ const Settings = () => {
                   display: "flex",
                   flexDirection: "row",
                   alignItems: "center",
+                  justifyContent: "space-between",
                   borderWidth: 1,
                   borderColor: "#0000001A",
                   borderRadius: wp(0.7),
@@ -166,7 +184,72 @@ const Settings = () => {
                 />
               </View>
             </View>
+            <View
+              style={{
+                display: "flex",
+                flexDirection: width < 1010 ? "column" : "row",
+                gap: wp(1.5),
+                justifyContent: "flex-end",
+                marginTop: 12,
+              }}
+            >
+              <TouchableOpacity
+                style={{
+                  display: "flex",
+                  flexDirection: "row",
+                  backgroundColor: "#F8F8F8",
+                  width: width < 1010 ? "100%" : 200,
+                  alignItems: "center",
+                  justifyContent: "center",
+                  padding: 10,
+                  borderRadius: 24,
+                  gap: wp(0.5),
+                }}
+              >
+                <Text
+                  style={{
+                    fontFamily: theme.fonts.poppins.regular,
+                    fontSize: theme.fontSize.xs,
+                  }}
+                >
+                  Cancel
+                </Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={{
+                  display: "flex",
+                  flexDirection: "row",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  backgroundColor: "#FBB03B",
+                  width: width < 1010 ? "100%" : 200,
+                  padding: 10,
+                  borderRadius: 24,
+                  gap: wp(0.5),
+                }}
+              >
+                <Text
+                  style={{
+                    fontFamily: theme.fonts.poppins.regular,
+                    fontSize: theme.fontSize.xs,
+                    color: "#FFFFFF",
+                  }}
+                >
+                  Save Settings
+                </Text>
+              </TouchableOpacity>
+            </View>
           </View>
+
+          <Image
+            source={require("../assets/images/GroupPhone.png")}
+            style={{
+              width: width < 968 ? "100%" : "30%",
+              height: width < 968 ? wp(80) : wp(30),
+              resizeMode: "contain",
+            }}
+          />
         </View>
       </View>
     </ScrollView>

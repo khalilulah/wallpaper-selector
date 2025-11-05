@@ -1,0 +1,176 @@
+import { GradientText } from "@/components/Gradient";
+import Header from "@/components/Header";
+import ToggleButton from "@/components/ToggleButton";
+import { theme, wp } from "@/theme";
+import React, { useState } from "react";
+import { ScrollView, Text, View, useWindowDimensions } from "react-native";
+import GroupDown from "../assets/icons/GroupDown.svg";
+
+const Settings = () => {
+  const [autoRotation, setAutoRotation] = useState(false);
+  const { width } = useWindowDimensions();
+
+  return (
+    <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false}>
+      <Header />
+      <View
+        style={{
+          gap: wp(8),
+          marginHorizontal: width < 768 ? wp(2.75) : wp(5),
+          marginVertical: wp(2),
+          flex: 1,
+        }}
+      >
+        <View>
+          <View
+            style={{
+              gap: wp(0.1),
+              width: width < 768 ? "100%" : "60%",
+            }}
+          >
+            <GradientText
+              style={{
+                fontSize:
+                  width > 900 ? theme.fontSize.xxxl : theme.fontSize.xxl,
+              }}
+            >
+              Settings
+            </GradientText>
+            <Text
+              style={{
+                fontSize: width > 1000 ? theme.fontSize.xl : theme.fontSize.md,
+                color: "#575757",
+                fontFamily: theme.fonts.poppins.regular,
+              }}
+            >
+              Customize your Wallpaper Studio experience
+            </Text>
+          </View>
+        </View>
+
+        <View
+          style={{ width: "100%", borderWidth: 1, borderColor: "#0000001A" }}
+        >
+          <View>
+            <View>
+              <Text
+                style={{
+                  fontSize: theme.fontSize.xxl,
+                  fontFamily: theme.fonts.poppins.medium,
+                  color: theme.colors.textSecondary,
+                }}
+              >
+                Wallpaper Setup
+              </Text>
+              <Text
+                style={{
+                  fontSize: theme.fontSize.xs,
+                  fontFamily: theme.fonts.poppins.regular,
+                  color: theme.colors.textSecondary,
+                }}
+              >
+                Configure your wallpaper settings and enable auto-rotation
+              </Text>
+            </View>
+            <View
+              style={{
+                borderWidth: 1,
+                borderColor: "#0000001A",
+                display: "flex",
+                padding: wp(1),
+                gap: wp(1.2),
+                borderRadius: wp(0.7),
+                marginTop: 40,
+                paddingVertical: 30,
+              }}
+            >
+              <Text
+                style={{
+                  fontSize: theme.fontSize.xl,
+                  fontFamily: theme.fonts.poppins.regular,
+                  color: theme.colors.textSecondary,
+                }}
+              >
+                Image Quality
+              </Text>
+              <View
+                style={{
+                  display: "flex",
+                  flexDirection: "row",
+                  alignItems: "center",
+                  borderWidth: 1,
+                  borderColor: "#0000001A",
+                  borderRadius: wp(0.7),
+                  padding: 10,
+                }}
+              >
+                <Text
+                  style={{
+                    fontSize: theme.fontSize.xs,
+                    fontFamily: theme.fonts.poppins.regular,
+                    color: "#9C9C9C",
+                  }}
+                >
+                  High ( Best Quality )
+                </Text>
+                <View
+                  style={{
+                    alignItems: "flex-end",
+                    height: "100%",
+                  }}
+                >
+                  <GroupDown width={40} />
+                </View>
+              </View>
+            </View>
+            <View
+              style={{
+                borderWidth: 1,
+                borderColor: "#0000001A",
+                display: "flex",
+                flexDirection: "row",
+                alignItems: "center",
+                padding: wp(1),
+                borderRadius: wp(0.7),
+                gap: wp(1.2),
+                marginTop: 40,
+                paddingVertical: 30,
+              }}
+            >
+              <View style={{ width: "65%" }}>
+                <Text
+                  style={{
+                    fontSize: theme.fontSize.xl,
+                    fontFamily: theme.fonts.poppins.regular,
+                    color: theme.colors.textSecondary,
+                  }}
+                >
+                  Notification
+                </Text>
+                <Text
+                  style={{
+                    fontSize: theme.fontSize.xs,
+                    fontFamily: theme.fonts.poppins.regular,
+                    color: "#9C9C9C",
+                  }}
+                >
+                  Get notified about new wallpapers and updates
+                </Text>
+              </View>
+              <View
+                style={{ alignItems: "flex-end", width: "30%", height: "100%" }}
+              >
+                <ToggleButton
+                  value={autoRotation}
+                  onValueChange={setAutoRotation}
+                />
+              </View>
+            </View>
+          </View>
+        </View>
+      </View>
+    </ScrollView>
+  );
+};
+
+export default Settings;

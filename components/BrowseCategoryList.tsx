@@ -1,6 +1,7 @@
 import styles from "@/assets/styles/categoryStyle";
 import { hp, theme, wp } from "@/theme";
 import { Category } from "@/types/type";
+import { router } from "expo-router";
 import React, { useState } from "react";
 import {
   FlatList,
@@ -40,67 +41,73 @@ const CategoryList = ({
 
   const renderItem = ({ item }: { item: Category }) =>
     listView ? (
-      <View
-        style={{
-          flexDirection: "row",
-          alignItems: "center",
-          borderBottomWidth: 1,
-          borderBottomColor: "#0000001A",
-          paddingVertical: wp(2),
-        }}
-      >
-        <Image
-          source={item.image}
+      <TouchableOpacity onPress={() => router.push("/wallpaperDetails")}>
+        <View
           style={{
-            width: width < 768 ? 200 : wp(18),
-            height: hp(20),
-            borderRadius: wp(1),
-            marginRight: width < 768 ? wp(2) : wp(3),
+            flexDirection: "row",
+            alignItems: "center",
+            borderBottomWidth: 1,
+            borderBottomColor: "#0000001A",
+            paddingVertical: wp(2),
           }}
-          resizeMode="cover"
-        />
-        <View style={{ flex: 1, width: wp(20) }}>
-          <View style={{ marginBottom: wp(1) }}>
+        >
+          <Image
+            source={item.image}
+            style={{
+              width: width < 768 ? 200 : wp(18),
+              height: hp(20),
+              borderRadius: wp(1),
+              marginRight: width < 768 ? wp(2) : wp(3),
+            }}
+            resizeMode="cover"
+          />
+          <View style={{ flex: 1, width: wp(20) }}>
+            <View style={{ marginBottom: wp(1) }}>
+              <Text
+                style={{
+                  fontSize:
+                    width < 768 ? theme.fontSize.lg : theme.fontSize.xxl,
+                  fontFamily: theme.fonts.poppins.medium,
+                  color: theme.colors.textSecondary,
+                }}
+              >
+                {item.categoryName}
+              </Text>
+              <Text
+                style={{
+                  fontSize: theme.fontSize.sm,
+                  fontFamily: theme.fonts.poppins.regular,
+                  color: theme.colors.textSecondary,
+                  marginTop: hp(0.5),
+                }}
+                numberOfLines={2}
+              >
+                {item.description}
+              </Text>
+            </View>
             <Text
               style={{
-                fontSize: width < 768 ? theme.fontSize.lg : theme.fontSize.xxl,
-                fontFamily: theme.fonts.poppins.medium,
-                color: theme.colors.textSecondary,
-              }}
-            >
-              {item.categoryName}
-            </Text>
-            <Text
-              style={{
-                fontSize: theme.fontSize.sm,
+                fontSize: theme.fontSize.xxs,
                 fontFamily: theme.fonts.poppins.regular,
                 color: theme.colors.textSecondary,
+                width: width < 1168 ? 100 : wp(8),
+                textAlign: "center",
+                paddingVertical: 2,
+                borderRadius: wp(1),
                 marginTop: hp(0.5),
+                backgroundColor: "#8787871A",
               }}
-              numberOfLines={2}
             >
-              {item.description}
+              {item.numberOfItems} Wallpapers
             </Text>
           </View>
-          <Text
-            style={{
-              fontSize: theme.fontSize.xxs,
-              fontFamily: theme.fonts.poppins.regular,
-              color: theme.colors.textSecondary,
-              width: width < 1168 ? 100 : wp(8),
-              textAlign: "center",
-              paddingVertical: 2,
-              borderRadius: wp(1),
-              marginTop: hp(0.5),
-              backgroundColor: "#8787871A",
-            }}
-          >
-            {item.numberOfItems} Wallpapers
-          </Text>
         </View>
-      </View>
+      </TouchableOpacity>
     ) : (
-      <View style={{ flex: 1 / numColumns }}>
+      <TouchableOpacity
+        style={{ flex: 1 / numColumns }}
+        onPress={() => router.push("/wallpaperDetails")}
+      >
         <ImageBackground
           style={[styles.card, { width: "100%" }]}
           source={item.image}
@@ -119,7 +126,7 @@ const CategoryList = ({
             {item.numberOfItems} Wallpapers
           </GradientBorderText>
         </ImageBackground>
-      </View>
+      </TouchableOpacity>
     );
 
   return (

@@ -53,6 +53,11 @@ export function CustomDrawer(props: any) {
       icon: <Browse width={iconSize} height={iconSize} fill={iconColor} />,
       route: "/browse" as const,
     },
+    {
+      label: "Saved",
+      icon: <Browse width={iconSize} height={iconSize} fill={iconColor} />,
+      route: "/Saved" as const,
+    },
   ];
 
   return (

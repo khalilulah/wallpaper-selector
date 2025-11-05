@@ -1,19 +1,18 @@
 import CategoryList from "@/components/categoryList";
-import { View } from "react-native";
+import { View, useWindowDimensions } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Header from "../components/Header";
-import { theme, wp } from "../theme/index";
+import { wp } from "../theme/index";
 
 export default function Index() {
-  const logoSize = theme.iconSizes.sm;
-  const listLogoSize = theme.iconSizes.md;
+  const { width } = useWindowDimensions();
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <Header />
       <View
         style={{
           gap: wp(8),
-          marginHorizontal: wp(5),
+          marginHorizontal: width < 768 ? wp(2.75) : wp(5),
           flex: 1,
         }}
       >

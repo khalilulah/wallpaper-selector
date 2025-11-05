@@ -41,6 +41,8 @@ export const theme = {
     viewIcon: "#FFA821",
     border: "#0000001A",
     navBorder: "#E5E5E5",
+    ActiveBackground: "#C8FFBD",
+    ActiveText: "#1BA400",
   },
 
   spacing: {

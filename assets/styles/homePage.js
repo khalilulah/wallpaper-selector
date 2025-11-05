@@ -11,7 +11,6 @@ const styles = StyleSheet.create({
     height: 98,
     borderBottomWidth: 1,
     borderBottomColor: "#0000001A",
-    padding: wp(4.45),
   },
   navContainer: {
     display: "flex",

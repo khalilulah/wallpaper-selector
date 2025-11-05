@@ -2,17 +2,18 @@ import BrowseCategoryList from "@/components/BrowseCategoryList";
 import Header from "@/components/Header";
 import { hp, wp } from "@/theme";
 import React from "react";
-import { View } from "react-native";
+import { View, useWindowDimensions } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const browse = () => {
+  const { width } = useWindowDimensions();
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <Header />
       <View
         style={{
           gap: wp(8),
-          marginHorizontal: wp(5),
+          marginHorizontal: width < 768 ? wp(2.75) : wp(5),
           flex: 1,
         }}
       >
